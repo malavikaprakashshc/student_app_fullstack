@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Student</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div class="navBar">
+            <div class="navLeft">
+                <span class="navItem" id="addBtn" onclick="goToAddStudent()">
+                    Add Students
+                </span>
+
+                <span class="navItem" id="viewBtn" onclick="goToViewStudent()">
+                    View Students
+                </span>
+            </div>
+
+            <div class="navRight">
+                <span class="navItem logout" onclick="logout()">
+                    Logout
+                </span>
+            </div>
+        </div>
+        <div class="page-container">
+            <h1>Add Student</h1>
+            <input 
+                type="text"
+                id="name"
+                oninput="formatName()"
+                placeholder="Enter Student Name"
+            >
+            <span id="nameError" class="error"></span>
+
+            <input 
+                type="number"
+                id="rollNo"
+                placeholder="Enter Roll Number"
+            >
+            <span id ="rollNoError" class="error"></span>
+
+            <input 
+                type="number"
+                id="mark1"
+                placeholder="Enter Marks in subject 1"
+            >
+            <span id ="mark1Error" class="error"></span>
+
+            <input 
+                type="number"
+                id="mark2"
+                placeholder="Enter Marks in subject 2"
+            >
+            <span id ="mark2Error" class="error"></span>
+
+            <input 
+                type="number"
+                id="mark3"
+                placeholder="Enter Marks in subject 3"
+            >
+            <span id ="mark3Error" class="error"></span>
+
+            <div class="button_container">
+                <button onclick="addStudent()">
+                    Add Student
+                </button>
+                <button onclick="clearData()">
+                    Clear Data
+                </button>
+            </div>
+
+            <p id="message"></p>
+        </div>
+        <script src="/js/addStudent.js"></script>
+        <script src="/js/nav.js"></script>
+        <script>
+            // Trap back navigation on addStudent so users can't go back to login.
+            // viewStudents still pops normally to addStudent.
+            window.history.pushState(null, "", window.location.href);
+            window.addEventListener("popstate", function () {
+                window.history.pushState(null, "", window.location.href);
+            });
+        </script>
+    </body>
+</html>

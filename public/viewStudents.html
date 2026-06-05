@@ -1,0 +1,57 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>Student List</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div class="navBar">
+            <div class="navLeft">
+                <span class="navItem" id="addBtn" onclick="goToAddStudent()">
+                    Add Students
+                </span>
+
+                <span class="navItem" id="viewBtn" onclick="goToViewStudent()">
+                    View Students
+                </span>
+            </div>
+
+            <div class="navRight">
+                <span class="navItem logout" onclick="logout()">
+                    Logout
+                </span>
+            </div>
+        </div>
+        <div class="page-container">
+
+            <div class="headerRow">
+                <h1>Student List</h1>
+                <select id="sortSelect" onchange="loadStudents()">
+                    <option value="">Sort By</option>
+                    <option value="percentageAsc">Percentage  ⬆️</option>
+                    <option value="percentageDesc">Percentage  ⬇️</option>
+                    <option value="rollNoAsc">Roll Number  ⬆️</option>
+                    <option value="rollNoDesc">Roll Number  ⬇️</option>
+                </select>
+            </div>
+
+            <table id = "studentTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll No</th>
+                        <th>Mark 1</th>
+                        <th>Mark 2</th>
+                        <th>Mark 3</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="studentBody"> </tbody>
+            </table>
+        </div>
+        <script src="/js/viewStudents.js"></script>
+        <script src="/js/nav.js"></script>
+    </body>
+</html>
